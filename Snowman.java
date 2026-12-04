@@ -1,14 +1,19 @@
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.jar.Attributes.Name;
+import java.awt.*;
 
-import javax.swing.JFrame;
-import javax.swing.JOptionPane;
+import javax.imageio.ImageIO;
+import javax.swing.*;
+import java.awt.event.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 
-public class Snowman {
+public class Snowman extends JPanel {
     private String wordToGuess;
     private String userString = "";
-    private int wrongLetter = 0;
+    // private int wrongLetter = 0;
     ArrayList<String> word = new ArrayList<>();
     Random rand = new Random();
 
@@ -53,6 +58,11 @@ public class Snowman {
         word.add(new String("Sledding"));
         word.add(new String("Skiing"));
         word.add(new String("Wrapping Paper"));
+
+        JFrame myFrame = new JFrame();
+        myFrame.setSize(300, 300);
+        myFrame.add(this);
+        myFrame.setVisible(true);
     }
 
     public void getWord() {
@@ -77,23 +87,44 @@ public class Snowman {
         return s;
     }
 
+    public void paintComponent(Graphics g) {
+        Graphics2D g2d = (Graphics2D) g;
+        BufferedImage currentImage;
+        try {
+            currentImage = ImageIO.read(new File("images/snowman_1.jpg")); // Draw the active image at coordinates (0,
+                                                                            // 0)
+            g2d.drawImage(currentImage, 0, 0, this);
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+
+    }
+
     public String update() {
-        String s = this.askForInput("The Mystery Word has " + wordToGuess.length() + " letters, what is your first guess?");
-        int amount = 0;
-        while (amount != 7) {
+        int wrongCount = 0;
+        String wrongLettersList = "";
+        while (wrongCount < 12 && !userString.equalsIgnoreCase(wordToGuess)) {
+            String s = this.askForInput(
+                    "Word: " + userString +
+                            "Wrong guesses (" + wrongCount + "/12): " + wrongLettersList +
+                            "Guess a letter:");
             int x = 0;
-            amount = 0;
+            int matchesFound = 0;
             while (x < wordToGuess.length()) {
-                if (s.equals(wordToGuess.substring(x, x + 1))) {
-                    userString = userString.substring(0, x) + s + userString.substring(x + 1);
-                    amount++;
+                String currentLetter = wordToGuess.substring(x, x + 1);
+                if (s.equalsIgnoreCase(currentLetter)) {
+                    userString = userString.substring(0, x) + currentLetter + userString.substring(x + 1);
+                    matchesFound++;
                 }
                 x++;
             }
-            if (amount != 0) {
-                wrongLetter++;
+            if (matchesFound == 0) {
+                wrongCount++;
+                wrongLettersList += s.toUpperCase() + " ";
+                repaint();
+
             }
-            return userString;
         }
         return userString;
     }

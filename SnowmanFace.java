@@ -34,7 +34,7 @@ import javax.swing.Timer;
 import javax.swing.border.Border;
 
 
-public class VirtualPetFace extends JFrame implements ActionListener{
+public class SnowmanFace extends JFrame implements ActionListener{
 
     private final int WIDTH = 400;
     private final int HEIGHT = 400;
@@ -211,7 +211,7 @@ public class VirtualPetFace extends JFrame implements ActionListener{
         }
      
         public void paintBorder(Component c, Graphics g, int x, int y, int width, int height) {
-            g. drawImage(image, 0, 0, VirtualPetFace.this.getWidth(), VirtualPetFace.this.getHeight(),null);
+            g. drawImage(image, 0, 0, SnowmanFace.this.getWidth(), SnowmanFace.this.getHeight(),null);
         }
      
         public Insets getBorderInsets(Component c) {
