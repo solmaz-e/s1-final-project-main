@@ -13,9 +13,9 @@ import java.io.IOException;
 public class Snowman extends JPanel {
     private String wordToGuess;
     private String userString = "";
-    // private int wrongLetter = 0;
     ArrayList<String> word = new ArrayList<>();
     Random rand = new Random();
+    int imageIndex = 0;
 
     public Snowman() {
         word.add(new String("Snowflake"));
@@ -60,7 +60,7 @@ public class Snowman extends JPanel {
         word.add(new String("Wrapping Paper"));
 
         JFrame myFrame = new JFrame();
-        myFrame.setSize(300, 300);
+        myFrame.setSize(750, 700);
         myFrame.add(this);
         myFrame.setVisible(true);
     }
@@ -91,11 +91,9 @@ public class Snowman extends JPanel {
         Graphics2D g2d = (Graphics2D) g;
         BufferedImage currentImage;
         try {
-            currentImage = ImageIO.read(new File("images/snowman_1.jpg")); // Draw the active image at coordinates (0,
-                                                                            // 0)
+            currentImage = ImageIO.read(new File("images/snowman_" + imageIndex + ".jpg"));
             g2d.drawImage(currentImage, 0, 0, this);
         } catch (IOException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
 
@@ -121,6 +119,10 @@ public class Snowman extends JPanel {
             }
             if (matchesFound == 0) {
                 wrongCount++;
+                if (wrongCount == 12){
+                    return "You lost, the Snowman was built. The word was: " + wordToGuess;
+                }
+                imageIndex++;
                 wrongLettersList += s.toUpperCase() + " ";
                 repaint();
 
@@ -131,9 +133,5 @@ public class Snowman extends JPanel {
 
     public String getUserString() {
         return userString;
-    }
-
-    public String test() {
-        return wordToGuess;
     }
 }
