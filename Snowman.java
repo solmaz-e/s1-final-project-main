@@ -99,38 +99,49 @@ public class Snowman extends JPanel {
 
     }
 
-    public String update() {
-        int wrongCount = 0;
-        String wrongLettersList = "";
-        while (wrongCount < 12 && !userString.equalsIgnoreCase(wordToGuess)) {
-            String s = this.askForInput(
-                    "Word: " + userString +
-                            "Wrong guesses (" + wrongCount + "/12): " + wrongLettersList +
-                            "Guess a letter:");
-            int x = 0;
-            int matchesFound = 0;
-            while (x < wordToGuess.length()) {
-                String currentLetter = wordToGuess.substring(x, x + 1);
-                if (s.equalsIgnoreCase(currentLetter)) {
-                    userString = userString.substring(0, x) + currentLetter + userString.substring(x + 1);
-                    matchesFound++;
-                }
-                x++;
-            }
-            if (matchesFound == 0) {
-                wrongCount++;
-                if (wrongCount == 12){
-                    return "You lost, the Snowman was built. The word was: " + wordToGuess;
-                }
-                imageIndex++;
-                wrongLettersList += s.toUpperCase() + " ";
-                repaint();
+    
+public String update(String s) {
+    int wrongCount = 0;
+    String wrongLettersList = "";
 
+    while (wrongCount < 12 && !userString.equalsIgnoreCase(wordToGuess)) {
+
+        int x = 0;
+        int matchesFound = 0;
+
+        while (x < wordToGuess.length()) {
+            String currentLetter = wordToGuess.substring(x, x + 1);
+
+            if (s.equalsIgnoreCase(currentLetter)) {
+                userString = userString.substring(0, x) + currentLetter + userString.substring(x + 1);
+                matchesFound++;
             }
+
+            x++;
         }
-        return userString;
+
+        if (matchesFound == 0) {
+            wrongCount++;
+
+            if (wrongCount == 12) {
+                return "You lost, the Snowman was built. The word was: " + wordToGuess;
+            }
+
+            imageIndex++;
+            wrongLettersList += s.toUpperCase() + " ";
+            repaint();
+        }
+
+        if (!userString.equalsIgnoreCase(wordToGuess)) {
+            s = this.askForInput(
+                "Word: " + userString +
+                " Wrong guesses (" + wrongCount + "/12): " + wrongLettersList +
+                " Guess a letter:");
+        }
     }
 
+    return userString;
+}
     public String getUserString() {
         return userString;
     }
