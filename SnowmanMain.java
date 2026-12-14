@@ -4,7 +4,7 @@ public class SnowmanMain {
         s.getWord();
         s.setUpStringForUser();
         System.out.println(s.getUserString());
-        System.out.println(s.update());
+        System.out.println(s.update(s.askForInput("Guess a letter:")));
     }
 }
  
